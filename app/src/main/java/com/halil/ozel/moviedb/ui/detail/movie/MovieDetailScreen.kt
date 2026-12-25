@@ -1,5 +1,6 @@
 package com.halil.ozel.moviedb.ui.detail.movie
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.animateColorAsState
@@ -35,8 +36,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
-import coil.compose.AsyncImage
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import coil3.compose.AsyncImage
 import com.halil.ozel.moviedb.data.remote.api.ApiConstants
 import com.halil.ozel.moviedb.domain.model.WatchProvider
 import com.halil.ozel.moviedb.ui.components.MovieCard
@@ -60,7 +61,7 @@ fun MovieDetailScreen(
         viewModel.load(movieId)
     }
 
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     var favAnimating by remember { mutableStateOf(false) }
@@ -139,7 +140,7 @@ fun MovieDetailScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.PlayArrow,
-                                    contentDescription = "Play Trailer",
+                                    contentDescription = stringResource(R.string.play_trailer),
                                     tint = Color.White,
                                     modifier = Modifier.size(32.dp)
                                 )
@@ -352,7 +353,7 @@ fun MovieDetailScreen(
             ) {
                 Icon(
                     imageVector = Icons.Filled.ArrowBackIosNew,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(R.string.back),
                     tint = OnBackground
                 )
             }
@@ -368,7 +369,7 @@ fun MovieDetailScreen(
             ) {
                 Icon(
                     imageVector = if (uiState.isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                    contentDescription = "Favorite",
+                    contentDescription = stringResource(R.string.toggle_favorite),
                     tint = favTint
                 )
             }

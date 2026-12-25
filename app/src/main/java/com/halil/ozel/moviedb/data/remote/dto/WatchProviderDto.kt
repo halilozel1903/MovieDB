@@ -2,9 +2,9 @@ package com.halil.ozel.moviedb.data.remote.dto
 
 import com.halil.ozel.moviedb.domain.model.WatchProvider
 import com.squareup.moshi.Json
+import com.squareup.moshi.JsonClass
 
-// No @JsonClass(generateAdapter = true) here — uses KotlinJsonAdapterFactory
-// because Map<String, T> is not supported by code generation
+@JsonClass(generateAdapter = true)
 data class WatchProviderItemDto(
     @Json(name = "provider_id") val providerId: Int = 0,
     @Json(name = "provider_name") val providerName: String = "",
@@ -19,6 +19,7 @@ data class WatchProviderItemDto(
     )
 }
 
+@JsonClass(generateAdapter = true)
 data class WatchProviderCountryDto(
     @Json(name = "flatrate") val flatrate: List<WatchProviderItemDto>? = null,
     @Json(name = "rent")     val rent:     List<WatchProviderItemDto>? = null,
@@ -34,6 +35,7 @@ data class WatchProviderCountryDto(
             .take(8)
 }
 
+@JsonClass(generateAdapter = true)
 data class WatchProvidersResponseDto(
     @Json(name = "results") val results: Map<String, WatchProviderCountryDto> = emptyMap()
 )

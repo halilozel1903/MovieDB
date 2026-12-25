@@ -1,5 +1,7 @@
 package com.halil.ozel.moviedb.ui.components
 
+import com.halil.ozel.moviedb.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
@@ -22,7 +24,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import com.halil.ozel.moviedb.data.remote.api.ApiConstants
 import com.halil.ozel.moviedb.domain.model.Movie
 import com.halil.ozel.moviedb.ui.theme.*
@@ -89,7 +91,7 @@ fun MovieCard(
             ) {
                 Icon(
                     imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                    contentDescription = "Favorite",
+                    contentDescription = stringResource(R.string.toggle_favorite),
                     tint = if (isFavorite) Error else Color.White.copy(alpha = 0.9f),
                     modifier = Modifier.size(16.dp)
                 )

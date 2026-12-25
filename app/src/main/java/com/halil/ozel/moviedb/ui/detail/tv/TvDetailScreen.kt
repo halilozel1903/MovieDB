@@ -1,5 +1,7 @@
 package com.halil.ozel.moviedb.ui.detail.tv
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.res.pluralStringResource
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
@@ -39,8 +41,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
-import coil.compose.AsyncImage
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import coil3.compose.AsyncImage
 import com.halil.ozel.moviedb.data.remote.api.ApiConstants
 import com.halil.ozel.moviedb.domain.model.Cast
 import com.halil.ozel.moviedb.domain.model.Episode
@@ -66,7 +68,7 @@ fun TvDetailScreen(
     viewModel: TvDetailViewModel = hiltViewModel()
 ) {
     LaunchedEffect(tvId) { viewModel.load(tvId) }
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     var favAnimating by remember { mutableStateOf(false) }
@@ -126,7 +128,7 @@ fun TvDetailScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.Filled.PlayArrow,
-                                    contentDescription = "Play Trailer",
+                                    contentDescription = stringResource(R.string.play_trailer),
                                     tint = Color.White,
                                     modifier = Modifier.size(32.dp)
                                 )
@@ -301,7 +303,7 @@ fun TvDetailScreen(
                 onClick = onBack,
                 modifier = Modifier.background(Background.copy(alpha = 0.6f), CircleShape)
             ) {
-                Icon(Icons.Filled.ArrowBackIosNew, "Back", tint = OnBackground)
+                Icon(Icons.Filled.ArrowBackIosNew, stringResource(R.string.back), tint = OnBackground)
             }
             IconButton(
                 onClick = { favAnimating = true; viewModel.toggleFavorite() },
@@ -309,7 +311,7 @@ fun TvDetailScreen(
             ) {
                 Icon(
                     imageVector = if (uiState.isFavorite) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                    contentDescription = "Favorite",
+                    contentDescription = stringResource(R.string.toggle_favorite),
                     tint = favTint
                 )
             }
@@ -370,7 +372,7 @@ private fun SeasonRow(
                         Text(season.airDate.take(4), style = MaterialTheme.typography.bodySmall, color = OnSurface)
                     }
                     Text(
-                        text = "${season.episodeCount} bölüm",
+                        text = pluralStringResource(R.plurals.episode_count, season.episodeCount, season.episodeCount),
                         style = MaterialTheme.typography.labelSmall,
                         color = Secondary
                     )

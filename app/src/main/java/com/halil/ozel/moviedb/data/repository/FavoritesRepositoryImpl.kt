@@ -7,22 +7,21 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.halil.ozel.moviedb.domain.model.Movie
 import com.halil.ozel.moviedb.domain.model.TvSeries
 import com.halil.ozel.moviedb.domain.repository.FavoritesRepository
+import com.squareup.moshi.JsonClass
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
-import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class FavoritesRepositoryImpl @Inject constructor(
-    private val dataStore: DataStore<Preferences>
+    private val dataStore: DataStore<Preferences>,
+    moshi: Moshi
 ) : FavoritesRepository {
 
     private val favoritesKey = stringPreferencesKey("favorites_list")
     private val tvFavoritesKey = stringPreferencesKey("tv_favorites_list")
-
-    private val moshi = Moshi.Builder().add(KotlinJsonAdapterFactory()).build()
 
     private val movieType = Types.newParameterizedType(List::class.java, FavoriteMovieJson::class.java)
     private val movieAdapter = moshi.adapter<List<FavoriteMovieJson>>(movieType)
@@ -30,6 +29,7 @@ class FavoritesRepositoryImpl @Inject constructor(
     private val tvType = Types.newParameterizedType(List::class.java, FavoriteTvJson::class.java)
     private val tvAdapter = moshi.adapter<List<FavoriteTvJson>>(tvType)
 
+    @JsonClass(generateAdapter = true)
     data class FavoriteMovieJson(
         val id: Int = 0, val title: String = "", val overview: String = "",
         val posterPath: String? = null, val backdropPath: String? = null,
@@ -37,6 +37,7 @@ class FavoritesRepositoryImpl @Inject constructor(
         val voteAverage: Double = 0.0, val voteCount: Int = 0
     )
 
+    @JsonClass(generateAdapter = true)
     data class FavoriteTvJson(
         val id: Int = 0, val name: String = "", val overview: String = "",
         val posterPath: String? = null, val backdropPath: String? = null,

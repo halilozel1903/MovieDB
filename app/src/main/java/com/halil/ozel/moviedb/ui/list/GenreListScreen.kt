@@ -1,5 +1,8 @@
 package com.halil.ozel.moviedb.ui.list
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.halil.ozel.moviedb.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -16,7 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.halil.ozel.moviedb.ui.components.MovieCard
 import com.halil.ozel.moviedb.ui.components.TvCard
 import com.halil.ozel.moviedb.ui.theme.*
@@ -28,7 +31,7 @@ fun GenreListScreen(
     onTvClick: (Int) -> Unit,
     viewModel: GenreListViewModel = hiltViewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val gridState = rememberLazyGridState()
 
     val shouldLoadMore by remember {
@@ -62,11 +65,11 @@ fun GenreListScreen(
                 onClick = onBack,
                 modifier = Modifier.background(SurfaceVariant, CircleShape)
             ) {
-                Icon(Icons.Filled.ArrowBackIosNew, contentDescription = "Back", tint = OnBackground)
+                Icon(Icons.Filled.ArrowBackIosNew, contentDescription = stringResource(R.string.back), tint = OnBackground)
             }
             Spacer(modifier = Modifier.width(12.dp))
             Text(
-                text = viewModel.genreName.ifBlank { if (viewModel.isMovie) "Film" else "Dizi" },
+                text = viewModel.genreName.ifBlank { stringResource(if (viewModel.isMovie) R.string.section_movies else R.string.section_tv_shows) },
                 style = MaterialTheme.typography.headlineSmall,
                 color = OnBackground,
                 fontWeight = FontWeight.Bold
@@ -81,7 +84,7 @@ fun GenreListScreen(
             }
             uiState.error != null && uiState.movies.isEmpty() && uiState.tvSeries.isEmpty() -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(text = uiState.error ?: "Hata oluştu", color = Error)
+                    Text(text = uiState.error ?: stringResource(R.string.error_loading_data), color = Error)
                 }
             }
             else -> {

@@ -18,13 +18,13 @@ data class MovieDto(
     @Json(name = "overview") val overview: String = "",
     @Json(name = "poster_path") val posterPath: String? = null,
     @Json(name = "backdrop_path") val backdropPath: String? = null,
-    @Json(name = "release_date") val releaseDate: String = "",
+    @Json(name = "release_date") val releaseDate: String? = null,
     @Json(name = "popularity") val popularity: Double = 0.0,
     @Json(name = "vote_average") val voteAverage: Double = 0.0,
     @Json(name = "vote_count") val voteCount: Int = 0,
     @Json(name = "genre_ids") val genreIds: List<Int> = emptyList(),
     @Json(name = "genres") val genres: List<GenreDto>? = null,
-    @Json(name = "runtime") val runtime: Int = 0,
+    @Json(name = "runtime") val runtime: Int? = null,
     @Json(name = "original_language") val originalLanguage: String = "",
     @Json(name = "imdb_id") val imdbId: String? = null
 ) {
@@ -34,12 +34,12 @@ data class MovieDto(
         overview = overview,
         posterPath = posterPath,
         backdropPath = backdropPath,
-        releaseDate = releaseDate,
+        releaseDate = releaseDate ?: "",
         popularity = popularity,
         voteAverage = voteAverage,
         voteCount = voteCount,
         genres = genres?.map { it.toDomain() } ?: emptyList(),
-        runtime = runtime,
+        runtime = runtime ?: 0,
         originalLanguage = originalLanguage,
         imdbId = imdbId
     )

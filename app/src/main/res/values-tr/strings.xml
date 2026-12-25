@@ -1,47 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">TV Heaven</string>
-    <string name="error_loading_data">Veri yüklenemedi</string>
-    <string name="birthday_format">🎂 Doğum günü : %1$s</string>
-    <string name="popularity_format">🔥 Popülerlik : %1$.1f</string>
-    <string name="release_date_format">📅 Çıkış Tarihi : %1$s</string>
-    <string name="first_air_date_format">📅 İlk Yayın Tarihi : %1$s</string>
-    <string name="seasons_format">📺 Sezon : %1$d</string>
-    <string name="episodes_format">🎞 Bölüm : %1$d</string>
     <string name="see_all">Tümünü Gör</string>
     <string name="favorite_added">Favorilere eklendi</string>
     <string name="favorite_removed">Favorilerden çıkarıldı</string>
     <string name="movies">Filmler</string>
-    <string name="tv_series">Diziler</string>
-    <string name="dark_mode">Karanlık Mod</string>
-    <string name="select_language">Dil Seç</string>
-    <string name="english">İngilizce</string>
-    <string name="turkish">Türkçe</string>
-    <string-array name="language_entries">
-        <item>@string/english</item>
-        <item>@string/turkish</item>
-    </string-array>
-    <string name="no_results">İçerik bulunamadı</string>
     <string name="favorites_title">Favorilerim</string>
     <string name="now_playing">Şimdi Gösterimde</string>
     <string name="popular">Popüler</string>
     <string name="top_rated">En Beğenilen</string>
     <string name="upcoming">Yakında</string>
-    <string name="tv_popular">Popüler Diziler</string>
     <string name="airing_today">Bugün Yayında</string>
     <string name="on_the_air">Yayında</string>
-    <string name="full_casts">Tüm Kadro</string>
-    <string name="recommend_contents">Önerilen İçerikler</string>
-    <string name="search_hint">Ara</string>
-    <string name="persons">Kişiler</string>
     <string name="search">Ara</string>
-    <string name="settings">Ayarlar</string>
     <string name="season">Sezon</string>
     <string name="episode">Bölüm</string>
-    <string name="keyword">Anahtar Kelime</string>
-    <string name="movie_name">Film Adı</string>
-    <string name="series_name">Dizi Adı</string>
-    <string name="rating_suffix">/10</string>
 
     <!-- Detail screen labels -->
     <string name="overview_label">Özet</string>
@@ -53,7 +26,6 @@
     <string name="votes_label">Oy</string>
     <string name="seasons_episodes_label">Sezonlar ve Bölümler</string>
     <string name="see_on_imdb">IMDb\'de gör</string>
-    <string name="see_all_similar">Tümüne Bak</string>
     <string name="min_suffix">dk</string>
 
     <!-- Favorites screen -->
@@ -70,8 +42,6 @@
     <string name="search_filter_movies">Film</string>
     <string name="search_filter_tv">Dizi</string>
     <string name="search_filter_people">Oyuncu</string>
-    <string name="search_empty_title">Bir şeyler keşfet</string>
-    <string name="search_empty_subtitle">Film, dizi veya oyuncu adı yazın</string>
     <string name="search_no_results">Sonuç bulunamadı</string>
     <string name="search_no_results_sub">"%1$s" için eşleşen içerik yok</string>
     <string name="section_movies">Filmler</string>
@@ -88,4 +58,44 @@
     <string name="episodes_not_loaded">Bölümler yüklenemedi</string>
     <string name="retry">Tekrar Dene</string>
     <string name="no_episodes_yet">Henüz bölüm bilgisi yok</string>
+
+    <!-- Home, details and onboarding -->
+    <string name="popular_tv">Popüler Diziler</string>
+    <string name="top_rated_tv">En Yüksek Puanlı Diziler</string>
+    <string name="back">Geri</string>
+    <string name="toggle_favorite">Favori</string>
+    <string name="play_trailer">Fragmanı oynat</string>
+    <string name="filmography">Filmografi</string>
+    <string name="no_credits">Yapım bulunamadı</string>
+    <string name="show_less">Daha az göster</string>
+    <string name="show_more">…devamı</string>
+    <string name="missing_key">local.properties dosyasına TMDB_API_KEY ekleyip uygulamayı yeniden derleyin.</string>
+    <string name="error_loading_data">Filmler yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="onboarding_welcome_title">TV Heaven\'a\nHoş Geldiniz</string>
+    <string name="onboarding_welcome_text">Sinema dünyasının tüm içeriklerine tek bir yerden ulaşın.</string>
+    <string name="onboarding_welcome_1">Güncel filmler ve diziler</string>
+    <string name="onboarding_welcome_2">En yüksek puanlı içerikler</string>
+    <string name="onboarding_welcome_3">Yakında gelecekler</string>
+    <string name="onboarding_search_title">Keşfet &amp;\nAra</string>
+    <string name="onboarding_search_text">Milyonlarca film, dizi ve oyuncu arasında anında arama yapın.</string>
+    <string name="onboarding_search_1">Oyuncu araması</string>
+    <string name="onboarding_search_2">Film ve dizi filtreleme</string>
+    <string name="onboarding_search_3">Yayın platformları</string>
+    <string name="onboarding_favorites_title">Favorilerin\nHep Yanında</string>
+    <string name="onboarding_favorites_text">Beğendiğiniz film ve dizileri kaydedin, istediğiniz an geri dönün.</string>
+    <string name="onboarding_favorites_1">Film favorileri</string>
+    <string name="onboarding_favorites_2">Dizi favorileri</string>
+    <string name="onboarding_favorites_3">Cihazınızda saklanır</string>
+    <string name="onboarding_details_title">Her Detay\nElinizde</string>
+    <string name="onboarding_details_text">Fragman izleyin, oyuncu filmografisini görün, nerede izleyeceğinizi öğrenin.</string>
+    <string name="onboarding_details_1">YouTube fragmanı</string>
+    <string name="onboarding_details_2">Oyuncu filmografisi</string>
+    <string name="onboarding_details_3">Netflix · Prime · Disney+</string>
+    <string name="onboarding_start">Başla</string>
+    <string name="onboarding_skip">Atla</string>
+    <string name="onboarding_next">İleri</string>
+    <plurals name="episode_count">
+        <item quantity="one">%1$d bölüm</item>
+        <item quantity="other">%1$d bölüm</item>
+    </plurals>
 </resources>

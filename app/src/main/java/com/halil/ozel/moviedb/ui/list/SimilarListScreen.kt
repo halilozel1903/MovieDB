@@ -1,5 +1,6 @@
 package com.halil.ozel.moviedb.ui.list
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -17,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.halil.ozel.moviedb.R
 import com.halil.ozel.moviedb.ui.components.MovieCard
 import com.halil.ozel.moviedb.ui.components.TvCard
@@ -30,7 +31,7 @@ fun SimilarListScreen(
     onTvClick: (Int) -> Unit,
     viewModel: SimilarListViewModel = hiltViewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val gridState = rememberLazyGridState()
 
     val shouldLoadMore by remember {
@@ -60,7 +61,7 @@ fun SimilarListScreen(
                 onClick = onBack,
                 modifier = Modifier.background(SurfaceVariant, CircleShape)
             ) {
-                Icon(Icons.Filled.ArrowBackIosNew, "Back", tint = OnBackground)
+                Icon(Icons.Filled.ArrowBackIosNew, stringResource(R.string.back), tint = OnBackground)
             }
             Spacer(Modifier.width(12.dp))
             Text(

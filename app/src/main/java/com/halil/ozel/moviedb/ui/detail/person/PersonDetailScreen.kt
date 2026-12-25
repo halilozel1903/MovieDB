@@ -1,5 +1,8 @@
 package com.halil.ozel.moviedb.ui.detail.person
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.halil.ozel.moviedb.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.graphics.Brush
@@ -23,8 +26,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
-import coil.compose.AsyncImage
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import coil3.compose.AsyncImage
 import com.halil.ozel.moviedb.data.remote.api.ApiConstants
 import com.halil.ozel.moviedb.domain.model.PersonCredit
 import com.halil.ozel.moviedb.domain.model.PersonInfo
@@ -40,7 +43,7 @@ fun PersonDetailScreen(
     viewModel: PersonDetailViewModel = hiltViewModel()
 ) {
     LaunchedEffect(personId) { viewModel.load(personId) }
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     Column(
         modifier = Modifier
@@ -61,7 +64,7 @@ fun PersonDetailScreen(
             ) {
                 Icon(
                     imageVector = Icons.Filled.ArrowBackIosNew,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(R.string.back),
                     tint = OnBackground
                 )
             }
@@ -113,7 +116,7 @@ fun PersonDetailScreen(
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "Filmography",
+                        text = stringResource(R.string.filmography),
                         style = MaterialTheme.typography.bodySmall,
                         color = OnSurface
                     )
@@ -134,7 +137,7 @@ fun PersonDetailScreen(
             }
         } else if (uiState.credits.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("No credits found", color = OnSurface)
+                Text(stringResource(R.string.no_credits), color = OnSurface)
             }
         } else {
             LazyVerticalGrid(
@@ -174,7 +177,7 @@ private fun BiographySection(biography: String) {
             contentPadding = PaddingValues(0.dp)
         ) {
             Text(
-                text = if (expanded) "Show less" else "...more",
+                text = stringResource(if (expanded) R.string.show_less else R.string.show_more),
                 color = Primary,
                 style = MaterialTheme.typography.labelMedium
             )

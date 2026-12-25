@@ -1,8 +1,12 @@
 package com.halil.ozel.moviedb.ui.home
 
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.async
+import com.halil.ozel.moviedb.BuildConfig
+import androidx.annotation.StringRes
+import com.halil.ozel.moviedb.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.halil.ozel.moviedb.domain.model.Genre
 import com.halil.ozel.moviedb.domain.model.Movie
 import com.halil.ozel.moviedb.domain.model.TvSeries
 import com.halil.ozel.moviedb.domain.usecase.*
@@ -23,9 +27,7 @@ data class HomeUiState(
     val airingTodayTv: List<TvSeries> = emptyList(),
     val onTheAirTv: List<TvSeries> = emptyList(),
     val isLoading: Boolean = false,
-    val error: String? = null,
-    val toastMessage: String? = null,
-    val genres: List<Genre> = emptyList()
+    @param:StringRes val error: Int? = null
 )
 
 @HiltViewModel
@@ -41,9 +43,7 @@ class HomeViewModel @Inject constructor(
     private val toggleFavoriteUseCase: ToggleFavoriteUseCase,
     private val getFavoritesUseCase: GetFavoritesUseCase,
     private val toggleTvFavoriteUseCase: ToggleTvFavoriteUseCase,
-    private val getTvFavoritesUseCase: GetTvFavoritesUseCase,
-    private val getMovieGenresUseCase: GetMovieGenresUseCase,
-    private val getTvGenresUseCase: GetTvGenresUseCase
+    private val getTvFavoritesUseCase: GetTvFavoritesUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState(isLoading = true))
@@ -55,8 +55,8 @@ class HomeViewModel @Inject constructor(
     private val _tvFavoriteIds = MutableStateFlow<Set<Int>>(emptySet())
     val tvFavoriteIds: StateFlow<Set<Int>> = _tvFavoriteIds.asStateFlow()
 
-    private val _toastMessage = MutableStateFlow<String?>(null)
-    val toastMessage: StateFlow<String?> = _toastMessage.asStateFlow()
+    private val _toastMessage = MutableStateFlow<Int?>(null)
+    val toastMessage: StateFlow<Int?> = _toastMessage.asStateFlow()
 
     init {
         loadAll()
@@ -79,17 +79,32 @@ class HomeViewModel @Inject constructor(
     fun loadAll() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
-            val genres = getMovieGenresUseCase().getOrDefault(emptyList())
+            val popularMovies = async { getPopularMoviesUseCase() }
+            val nowPlayingMovies = async { getNowPlayingMoviesUseCase() }
+            val topRatedMovies = async { getTopRatedMoviesUseCase() }
+            val upcomingMovies = async { getUpcomingMoviesUseCase() }
+            val popularTv = async { getPopularTvUseCase() }
+            val topRatedTv = async { getTopRatedTvUseCase() }
+            val airingTodayTv = async { getAiringTodayTvUseCase() }
+            val onTheAirTv = async { getOnTheAirTvUseCase() }
+            val results = awaitAll(
+                popularMovies, nowPlayingMovies, topRatedMovies, upcomingMovies,
+                popularTv, topRatedTv, airingTodayTv, onTheAirTv
+            )
             _uiState.value = _uiState.value.copy(
-                popularMovies = getPopularMoviesUseCase().getOrDefault(emptyList()),
-                nowPlayingMovies = getNowPlayingMoviesUseCase().getOrDefault(emptyList()),
-                topRatedMovies = getTopRatedMoviesUseCase().getOrDefault(emptyList()),
-                upcomingMovies = getUpcomingMoviesUseCase().getOrDefault(emptyList()),
-                popularTv = getPopularTvUseCase().getOrDefault(emptyList()),
-                topRatedTv = getTopRatedTvUseCase().getOrDefault(emptyList()),
-                airingTodayTv = getAiringTodayTvUseCase().getOrDefault(emptyList()),
-                onTheAirTv = getOnTheAirTvUseCase().getOrDefault(emptyList()),
-                genres = genres,
+                popularMovies = popularMovies.await().getOrDefault(emptyList()),
+                nowPlayingMovies = nowPlayingMovies.await().getOrDefault(emptyList()),
+                topRatedMovies = topRatedMovies.await().getOrDefault(emptyList()),
+                upcomingMovies = upcomingMovies.await().getOrDefault(emptyList()),
+                popularTv = popularTv.await().getOrDefault(emptyList()),
+                topRatedTv = topRatedTv.await().getOrDefault(emptyList()),
+                airingTodayTv = airingTodayTv.await().getOrDefault(emptyList()),
+                onTheAirTv = onTheAirTv.await().getOrDefault(emptyList()),
+                error = when {
+                    results.any { it.isSuccess } -> null
+                    BuildConfig.TMDB_API_KEY.isBlank() -> R.string.missing_key
+                    else -> R.string.error_loading_data
+                },
                 isLoading = false
             )
         }
@@ -97,17 +112,17 @@ class HomeViewModel @Inject constructor(
 
     fun toggleFavorite(movie: Movie) {
         viewModelScope.launch {
+            val wasFavorite = favoriteIds.value.contains(movie.id)
             toggleFavoriteUseCase(movie)
-            val isFavorite = favoriteIds.value.contains(movie.id)
-            _toastMessage.value = if (isFavorite) "Removed from favorites" else "Added to favorites"
+            _toastMessage.value = if (wasFavorite) R.string.favorite_removed else R.string.favorite_added
         }
     }
 
     fun toggleTvFavorite(tvSeries: TvSeries) {
         viewModelScope.launch {
+            val wasFavorite = tvFavoriteIds.value.contains(tvSeries.id)
             toggleTvFavoriteUseCase(tvSeries)
-            val isFavorite = tvFavoriteIds.value.contains(tvSeries.id)
-            _toastMessage.value = if (isFavorite) "Removed from favorites" else "Added to favorites"
+            _toastMessage.value = if (wasFavorite) R.string.favorite_removed else R.string.favorite_added
         }
     }
 

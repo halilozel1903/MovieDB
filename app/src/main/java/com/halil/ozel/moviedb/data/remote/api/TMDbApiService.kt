@@ -155,7 +155,7 @@ interface TMDbApiService {
         @Query("api_key") apiKey: String,
         @Query("query") query: String,
         @Query("page") page: Int = 1,
-        @Query("include_adult") includeAdult: Boolean = true
+        @Query("include_adult") includeAdult: Boolean = false
     ): MovieListResponseDto
 
     @GET("search/tv")
@@ -163,7 +163,7 @@ interface TMDbApiService {
         @Query("api_key") apiKey: String,
         @Query("query") query: String,
         @Query("page") page: Int = 1,
-        @Query("include_adult") includeAdult: Boolean = true
+        @Query("include_adult") includeAdult: Boolean = false
     ): TvListResponseDto
 
     @GET("search/person")
@@ -171,7 +171,7 @@ interface TMDbApiService {
         @Query("api_key") apiKey: String,
         @Query("query") query: String,
         @Query("page") page: Int = 1,
-        @Query("include_adult") includeAdult: Boolean = true
+        @Query("include_adult") includeAdult: Boolean = false
     ): PersonSearchResponseDto
 
     @GET("genre/movie/list")

@@ -13,12 +13,16 @@ import com.halil.ozel.moviedb.domain.usecase.SearchPersonsUseCase
 import com.halil.ozel.moviedb.domain.usecase.SearchTvUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -61,8 +65,7 @@ class SearchViewModel @Inject constructor(
             _queryFlow
                 .debounce(400)
                 .distinctUntilChanged()
-                .filter { it.length >= 2 }
-                .collect { query -> performSearch(query) }
+                .collectLatest { query -> if (query.trim().length >= 2) performSearch(query.trim()) }
         }
     }
 
@@ -91,7 +94,8 @@ class SearchViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(
                 movies  = emptyList(),
                 tvSeries = emptyList(),
-                persons = emptyList()
+                persons = emptyList(),
+                isLoading = false
             )
         }
     }
@@ -100,16 +104,21 @@ class SearchViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(selectedFilter = filter)
     }
 
-    private fun performSearch(query: String) {
-        viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true, error = null)
-            val moviesResult  = searchMoviesUseCase(query)
-            val tvResult      = searchTvUseCase(query)
-            val personsResult = searchPersonsUseCase(query)
-            _uiState.value = _uiState.value.copy(
-                movies   = moviesResult.getOrDefault(emptyList()),
+    // Called from collectLatest, so a newer query cancels this one.
+    private suspend fun performSearch(query: String) = coroutineScope {
+        _uiState.update { it.copy(isLoading = true, error = null) }
+        val movies = async { searchMoviesUseCase(query) }
+        val tv = async { searchTvUseCase(query) }
+        val persons = async { searchPersonsUseCase(query) }
+        val moviesResult = movies.await()
+        val tvResult = tv.await()
+        val personsResult = persons.await()
+        ensureActive()
+        _uiState.update {
+            it.copy(
+                movies = moviesResult.getOrDefault(emptyList()),
                 tvSeries = tvResult.getOrDefault(emptyList()),
-                persons  = personsResult.getOrDefault(emptyList()),
+                persons = personsResult.getOrDefault(emptyList()),
                 isLoading = false
             )
         }

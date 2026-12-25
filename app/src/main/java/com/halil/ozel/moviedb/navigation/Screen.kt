@@ -8,8 +8,9 @@ sealed class Screen(val route: String) {
     object TvDetail : Screen("tv_detail/{tvId}") {
         fun createRoute(tvId: Int) = "tv_detail/$tvId"
     }
-    object PersonDetail : Screen("person_detail/{personId}") {
-        fun createRoute(personId: Int) = "person_detail/$personId"
+    object PersonDetail : Screen("person_detail/{personId}?name={name}") {
+        fun createRoute(personId: Int, name: String) =
+            "person_detail/$personId?name=${android.net.Uri.encode(name)}"
     }
     object Favorites : Screen("favorites")
     object Search : Screen("search")

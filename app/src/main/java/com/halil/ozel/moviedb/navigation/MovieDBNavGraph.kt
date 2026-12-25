@@ -1,5 +1,7 @@
 package com.halil.ozel.moviedb.navigation
 
+import com.halil.ozel.moviedb.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -58,10 +60,10 @@ fun MovieDBNavGraph() {
     val navController = rememberNavController()
 
     val bottomNavItems = listOf(
-        BottomNavItem("Movies", Screen.Home.route, Icons.Filled.Home, Icons.Outlined.Home),
-        BottomNavItem("TV", "tv_home", Icons.Filled.Tv, Icons.Outlined.Tv),
-        BottomNavItem("Search", Screen.Search.route, Icons.Filled.Search, Icons.Outlined.Search),
-        BottomNavItem("Favorites", Screen.Favorites.route, Icons.Filled.Favorite, Icons.Outlined.FavoriteBorder)
+        BottomNavItem(stringResource(R.string.movies), Screen.Home.route, Icons.Filled.Home, Icons.Outlined.Home),
+        BottomNavItem(stringResource(R.string.search_filter_tv), "tv_home", Icons.Filled.Tv, Icons.Outlined.Tv),
+        BottomNavItem(stringResource(R.string.search), Screen.Search.route, Icons.Filled.Search, Icons.Outlined.Search),
+        BottomNavItem(stringResource(R.string.favorites_title), Screen.Favorites.route, Icons.Filled.Favorite, Icons.Outlined.FavoriteBorder)
     )
 
     val detailRoutes = setOf(
@@ -155,7 +157,7 @@ fun MovieDBNavGraph() {
                     onBack = { navController.popBackStack() },
                     onMovieClick = { navController.navigate(Screen.MovieDetail.createRoute(it)) },
                     onCastClick = { personId, name ->
-                        navController.navigate(Screen.PersonDetail.createRoute(personId) + "?name=${name}")
+                        navController.navigate(Screen.PersonDetail.createRoute(personId, name))
                     },
                     onGenreClick = { genreId, genreName ->
                         navController.navigate(Screen.GenreList.createRoute(genreId, true, genreName))
@@ -181,7 +183,7 @@ fun MovieDBNavGraph() {
                     onBack = { navController.popBackStack() },
                     onTvClick = { navController.navigate(Screen.TvDetail.createRoute(it)) },
                     onCastClick = { personId, name ->
-                        navController.navigate(Screen.PersonDetail.createRoute(personId) + "?name=${name}")
+                        navController.navigate(Screen.PersonDetail.createRoute(personId, name))
                     },
                     onGenreClick = { genreId, genreName ->
                         navController.navigate(Screen.GenreList.createRoute(genreId, false, genreName))
@@ -192,10 +194,10 @@ fun MovieDBNavGraph() {
                 )
             }
             composable(
-                route = Screen.PersonDetail.route + "?name={name}",
+                route = Screen.PersonDetail.route,
                 arguments = listOf(
                     navArgument("personId") { type = NavType.IntType },
-                    navArgument("name") { type = NavType.StringType; defaultValue = "Actor" }
+                    navArgument("name") { type = NavType.StringType; defaultValue = "" }
                 ),
                 enterTransition = {
                     slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Up, animationSpec = tween(400))
@@ -205,7 +207,7 @@ fun MovieDBNavGraph() {
                 }
             ) { backStackEntry ->
                 val personId = backStackEntry.arguments?.getInt("personId") ?: return@composable
-                val name = backStackEntry.arguments?.getString("name") ?: "Actor"
+                val name = backStackEntry.arguments?.getString("name") ?: ""
                 PersonDetailScreen(
                     personId = personId,
                     personName = name,
@@ -236,7 +238,7 @@ fun MovieDBNavGraph() {
                     onMovieClick = { navController.navigate(Screen.MovieDetail.createRoute(it)) },
                     onTvClick = { navController.navigate(Screen.TvDetail.createRoute(it)) },
                     onPersonClick = { personId, name ->
-                        navController.navigate(Screen.PersonDetail.createRoute(personId) + "?name=${name}")
+                        navController.navigate(Screen.PersonDetail.createRoute(personId, name))
                     }
                 )
             }

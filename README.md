@@ -1,5 +1,7 @@
 # TV Heaven
 
+[![CI](https://github.com/halilozel1903/MovieDB/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/MovieDB/actions/workflows/ci.yml)
+
 A modern Android app for browsing movies, TV shows and actors — powered by **TMDb** and **OMDb** APIs. Built entirely with **Kotlin** and **Jetpack Compose**.
 
 ## Features
@@ -81,39 +83,24 @@ com.halil.ozel.moviedb
 
 ## Build & Run
 
-1. Clone the repository
-2. Open in Android Studio (Hedgehog or newer)
-3. Sync Gradle — all dependencies will download automatically
-4. Run on a device or emulator (minSdk 26)
+You need Android Studio with JDK 17 or newer. The app runs on Android 8.0 (API 26) and newer.
 
-## Requirements
+1. Get a free key from [TMDb](https://www.themoviedb.org/settings/api), and one from [OMDb](https://www.omdbapi.com/apikey.aspx) if you also want the IMDb, Rotten Tomatoes and Metacritic ratings.
+2. Put them in `local.properties`, a file that Git ignores:
 
-- Android Studio Hedgehog+
-- JDK 17
-- minSdk 26 / targetSdk 36
+   ```
+   TMDB_API_KEY=your-key
+   OMDB_API_KEY=your-key
+   ```
+
+3. Run the app from Android Studio, or build it with `./gradlew assembleDebug`.
+
+Without a TMDb key the app starts, but it only tells you that the key is missing. Without an OMDb key only the extra ratings are left out.
+
+`./gradlew testDebugUnitTest` runs the unit tests. They use a local web server, so they need no key.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## License
 
-```
-MIT License
-
-Copyright (c) 2026 Halil OZEL
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+[MIT](LICENSE)
