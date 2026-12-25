@@ -4,6 +4,12 @@
 
 A modern Android app for browsing movies, TV shows and actors — powered by **TMDb** and **OMDb** APIs. Built entirely with **Kotlin** and **Jetpack Compose**.
 
+| Welcome | Onboarding | Favorites |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/welcome.png" width="220" alt="Welcome"> | <img src="docs/screenshots/search.png" width="220" alt="Onboarding"> | <img src="docs/screenshots/favorites.png" width="220" alt="Favorites"> |
+
+The screenshots come from CI, which has no TMDb key, so they show the screens that need no data.
+
 ## Features
 
 - **Home** — Auto-scrolling hero banner, horizontal movie rails (Now Playing, Popular, Top Rated, Upcoming)
