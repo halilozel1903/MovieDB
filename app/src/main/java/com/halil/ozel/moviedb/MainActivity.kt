@@ -10,7 +10,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -38,7 +38,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             MovieDBTheme {
-                val isOnboardingComplete by mainViewModel.isOnboardingComplete.collectAsState()
+                val isOnboardingComplete by mainViewModel.isOnboardingComplete.collectAsStateWithLifecycle()
 
                 Crossfade(
                     targetState = isOnboardingComplete,

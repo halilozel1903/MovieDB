@@ -1,5 +1,10 @@
 package com.halil.ozel.moviedb.ui.home
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.material3.Button
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.halil.ozel.moviedb.R
+import androidx.compose.ui.res.stringResource
 import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -23,8 +28,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
-import coil.compose.AsyncImage
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import coil3.compose.AsyncImage
 import com.halil.ozel.moviedb.data.remote.api.ApiConstants
 import com.halil.ozel.moviedb.navigation.MediaCategory
 import com.halil.ozel.moviedb.ui.components.MovieCard
@@ -45,10 +50,10 @@ fun HomeScreen(
     showTv: Boolean = false,
     viewModel: HomeViewModel = hiltViewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsState()
-    val favoriteIds by viewModel.favoriteIds.collectAsState()
-    val tvFavoriteIds by viewModel.tvFavoriteIds.collectAsState()
-    val toastMessage by viewModel.toastMessage.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val favoriteIds by viewModel.favoriteIds.collectAsStateWithLifecycle()
+    val tvFavoriteIds by viewModel.tvFavoriteIds.collectAsStateWithLifecycle()
+    val toastMessage by viewModel.toastMessage.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     LaunchedEffect(toastMessage) {
@@ -56,6 +61,11 @@ fun HomeScreen(
             Toast.makeText(context, it, Toast.LENGTH_SHORT).show()
             viewModel.clearToastMessage()
         }
+    }
+
+    uiState.error?.let { message ->
+        LoadError(message = stringResource(message), onRetry = viewModel::loadAll)
+        return
     }
 
     Column(
@@ -252,7 +262,7 @@ fun HomeScreen(
         if (!showTv) {
             // Now Playing
             SectionHeader(
-                title = "🎬 Now Playing",
+                title = "🎬 " + stringResource(R.string.now_playing),
                 onSeeAllClick = onSeeAllClick?.let { { it(MediaCategory.MOVIE_NOW_PLAYING) } }
             )
             if (uiState.isLoading) ShimmerMovieRow()
@@ -276,7 +286,7 @@ fun HomeScreen(
 
             // Popular
             SectionHeader(
-                title = "🔥 Popular",
+                title = "🔥 " + stringResource(R.string.popular),
                 onSeeAllClick = onSeeAllClick?.let { { it(MediaCategory.MOVIE_POPULAR) } }
             )
             if (uiState.isLoading) ShimmerMovieRow()
@@ -300,7 +310,7 @@ fun HomeScreen(
 
             // Top Rated
             SectionHeader(
-                title = "⭐ Top Rated",
+                title = "⭐ " + stringResource(R.string.top_rated),
                 onSeeAllClick = onSeeAllClick?.let { { it(MediaCategory.MOVIE_TOP_RATED) } }
             )
             if (uiState.isLoading) ShimmerMovieRow()
@@ -324,7 +334,7 @@ fun HomeScreen(
 
             // Upcoming
             SectionHeader(
-                title = "🗓 Upcoming",
+                title = "🗓 " + stringResource(R.string.upcoming),
                 onSeeAllClick = onSeeAllClick?.let { { it(MediaCategory.MOVIE_UPCOMING) } }
             )
             if (uiState.isLoading) ShimmerMovieRow()
@@ -346,7 +356,7 @@ fun HomeScreen(
         } else {
             // TV sections
             SectionHeader(
-                title = "🔥 Popular TV",
+                title = "🔥 " + stringResource(R.string.popular_tv),
                 onSeeAllClick = onSeeAllClick?.let { { it(MediaCategory.TV_POPULAR) } }
             )
             if (uiState.isLoading) ShimmerMovieRow()
@@ -369,7 +379,7 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             SectionHeader(
-                title = "⭐ Top Rated TV",
+                title = "⭐ " + stringResource(R.string.top_rated_tv),
                 onSeeAllClick = onSeeAllClick?.let { { it(MediaCategory.TV_TOP_RATED) } }
             )
             if (uiState.isLoading) ShimmerMovieRow()
@@ -392,7 +402,7 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             SectionHeader(
-                title = "📺 Airing Today",
+                title = "📺 " + stringResource(R.string.airing_today),
                 onSeeAllClick = onSeeAllClick?.let { { it(MediaCategory.TV_AIRING_TODAY) } }
             )
             if (uiState.isLoading) ShimmerMovieRow()
@@ -415,7 +425,7 @@ fun HomeScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             SectionHeader(
-                title = "📡 On The Air",
+                title = "📡 " + stringResource(R.string.on_the_air),
                 onSeeAllClick = onSeeAllClick?.let { { it(MediaCategory.TV_ON_THE_AIR) } }
             )
             if (uiState.isLoading) ShimmerMovieRow()
@@ -437,5 +447,28 @@ fun HomeScreen(
         }
 
         Spacer(modifier = Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun LoadError(message: String, onRetry: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Background)
+            .padding(32.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = message,
+            style = MaterialTheme.typography.bodyLarge,
+            color = OnBackground,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(onClick = onRetry) {
+            Text(stringResource(R.string.retry))
+        }
     }
 }

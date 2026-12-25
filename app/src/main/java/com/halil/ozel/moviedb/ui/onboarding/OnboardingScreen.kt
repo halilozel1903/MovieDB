@@ -1,5 +1,8 @@
 package com.halil.ozel.moviedb.ui.onboarding
 
+import com.halil.ozel.moviedb.R
+import androidx.compose.ui.res.stringResource
+import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -28,55 +31,55 @@ import kotlinx.coroutines.launch
 
 private data class OnboardingPage(
     val emoji: String,
-    val title: String,
-    val description: String,
+    @param:StringRes val title: Int,
+    @param:StringRes val description: Int,
     val accentColor: Color,
-    val features: List<Pair<String, String>>   // emoji → text
+    val features: List<Pair<String, Int>>   // emoji → text
 )
 
 private val pages = listOf(
     OnboardingPage(
         emoji = "📺",
-        title = "TV Heaven'a\nHoş Geldiniz",
-        description = "Sinema dünyasının tüm içeriklerine tek bir yerden ulaşın.",
+        title = R.string.onboarding_welcome_title,
+        description = R.string.onboarding_welcome_text,
         accentColor = Color(0xFFF5C518),
         features = listOf(
-            "🔥" to "Güncel filmler ve diziler",
-            "⭐" to "En yüksek puanlı içerikler",
-            "📅" to "Yakında gelecekler"
+            "🔥" to R.string.onboarding_welcome_1,
+            "⭐" to R.string.onboarding_welcome_2,
+            "📅" to R.string.onboarding_welcome_3
         )
     ),
     OnboardingPage(
         emoji = "🔍",
-        title = "Keşfet &\nAra",
-        description = "Milyonlarca film, dizi ve oyuncu arasında anında arama yapın.",
+        title = R.string.onboarding_search_title,
+        description = R.string.onboarding_search_text,
         accentColor = Color(0xFF4FC3F7),
         features = listOf(
-            "🎭" to "Oyuncu araması",
-            "🎬" to "Film & dizi filtreleme",
-            "📺" to "Streaming platformları"
+            "🎭" to R.string.onboarding_search_1,
+            "🎬" to R.string.onboarding_search_2,
+            "📺" to R.string.onboarding_search_3
         )
     ),
     OnboardingPage(
         emoji = "❤️",
-        title = "Favorilerin\nHep Yanında",
-        description = "Beğendiğiniz film ve dizileri kaydedin, istediğiniz an geri dönün.",
+        title = R.string.onboarding_favorites_title,
+        description = R.string.onboarding_favorites_text,
         accentColor = Color(0xFFEF5350),
         features = listOf(
-            "🎬" to "Film favorileri",
-            "📺" to "Dizi favorileri",
-            "💾" to "Çevrimdışı erişim"
+            "🎬" to R.string.onboarding_favorites_1,
+            "📺" to R.string.onboarding_favorites_2,
+            "💾" to R.string.onboarding_favorites_3
         )
     ),
     OnboardingPage(
         emoji = "🎭",
-        title = "Her Detay\nElinizde",
-        description = "Fragman izleyin, oyuncu filmografisini görün, nerede izleyeceğinizi öğrenin.",
+        title = R.string.onboarding_details_title,
+        description = R.string.onboarding_details_text,
         accentColor = Color(0xFF66BB6A),
         features = listOf(
-            "▶️" to "YouTube fragmanı",
-            "🏆" to "Oyuncu filmografisi",
-            "📡" to "Netflix · Prime · Disney+"
+            "▶️" to R.string.onboarding_details_1,
+            "🏆" to R.string.onboarding_details_2,
+            "📡" to R.string.onboarding_details_3
         )
     )
 )
@@ -160,7 +163,7 @@ fun OnboardingScreen(onComplete: () -> Unit) {
             Spacer(modifier = Modifier.height(32.dp))
 
             if (currentPage == pages.lastIndex) {
-                // Last page → "Başla" button
+                // Last page → "Get started" button
                 Button(
                     onClick = onComplete,
                     modifier = Modifier
@@ -173,7 +176,7 @@ fun OnboardingScreen(onComplete: () -> Unit) {
                     )
                 ) {
                     Text(
-                        text = "Başla 🚀",
+                        text = stringResource(R.string.onboarding_start) + " 🚀",
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -186,7 +189,7 @@ fun OnboardingScreen(onComplete: () -> Unit) {
                 ) {
                     TextButton(onClick = onComplete) {
                         Text(
-                            text = "Atla",
+                            text = stringResource(R.string.onboarding_skip),
                             color = OnSurface.copy(alpha = 0.6f),
                             fontSize = 15.sp
                         )
@@ -205,7 +208,7 @@ fun OnboardingScreen(onComplete: () -> Unit) {
                         modifier = Modifier.height(48.dp)
                     ) {
                         Text(
-                            text = "İleri →",
+                            text = stringResource(R.string.onboarding_next) + " →",
                             fontWeight = FontWeight.Bold,
                             fontSize = 15.sp
                         )
@@ -252,7 +255,7 @@ private fun PageContent(page: OnboardingPage) {
 
         // Title
         Text(
-            text = page.title,
+            text = stringResource(page.title),
             style = MaterialTheme.typography.displaySmall,
             color = OnBackground,
             fontWeight = FontWeight.ExtraBold,
@@ -264,7 +267,7 @@ private fun PageContent(page: OnboardingPage) {
 
         // Description
         Text(
-            text = page.description,
+            text = stringResource(page.description),
             style = MaterialTheme.typography.bodyLarge,
             color = OnSurface,
             textAlign = TextAlign.Center,
@@ -279,7 +282,7 @@ private fun PageContent(page: OnboardingPage) {
             modifier = Modifier.fillMaxWidth()
         ) {
             page.features.forEach { (emoji, text) ->
-                FeatureRow(emoji = emoji, text = text, accentColor = page.accentColor)
+                FeatureRow(emoji = emoji, text = stringResource(text), accentColor = page.accentColor)
             }
         }
 

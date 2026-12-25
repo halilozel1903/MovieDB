@@ -1,5 +1,6 @@
 package com.halil.ozel.moviedb.ui.favorites
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -14,7 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.halil.ozel.moviedb.R
 import com.halil.ozel.moviedb.ui.components.EmptyState
 import com.halil.ozel.moviedb.ui.components.MovieCard
@@ -24,13 +25,14 @@ import com.halil.ozel.moviedb.ui.theme.OnBackground
 import com.halil.ozel.moviedb.ui.theme.Primary
 import com.halil.ozel.moviedb.ui.theme.Surface
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FavoritesScreen(
     onMovieClick: (Int) -> Unit,
     onTvClick: (Int) -> Unit = {},
     viewModel: FavoritesViewModel = hiltViewModel()
 ) {
-    val uiState by viewModel.uiState.collectAsState()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var selectedTab by remember { mutableIntStateOf(0) }
     val context = LocalContext.current
 
@@ -82,7 +84,7 @@ fun FavoritesScreen(
         }
 
         // Tabs
-        TabRow(
+        PrimaryTabRow(
             selectedTabIndex = selectedTab,
             containerColor = Background,
             contentColor = Primary

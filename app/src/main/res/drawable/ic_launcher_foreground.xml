@@ -1,23 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Halo ring outer (gold) -->
+    <!-- Halo ring outer (gold gradient) -->
     <path
-        android:fillColor="#FFC107"
-        android:pathData="M35,26 A19,7 0 0,1 73,26 A19,7 0 0,1 35,26 Z"/>
-    <!-- Halo ring inner cutout (background color) -->
+        android:pathData="M35,26 A19,7 0 0,1 73,26 A19,7 0 0,1 35,26 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="35"
+                android:startY="26"
+                android:endX="73"
+                android:endY="26">
+                <item android:offset="0.0" android:color="#FFCA28"/>
+                <item android:offset="0.5" android:color="#FFC107"/>
+                <item android:offset="1.0" android:color="#FFB300"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Halo ring inner cutout -->
     <path
         android:fillColor="#0D0D1A"
         android:pathData="M40,26 A14,5 0 0,1 68,26 A14,5 0 0,1 40,26 Z"/>
 
-    <!-- TV body (dark navy blue, rounded) -->
+    <!-- TV body (gradient: lighter top to darker bottom) -->
     <path
-        android:fillColor="#1F3A6B"
-        android:pathData="M22,34 L86,34 Q92,34 92,40 L92,74 Q92,80 86,80 L22,80 Q16,80 16,74 L16,40 Q16,34 22,34 Z"/>
+        android:pathData="M22,34 L86,34 Q92,34 92,40 L92,74 Q92,80 86,80 L22,80 Q16,80 16,74 L16,40 Q16,34 22,34 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="34"
+                android:endX="54"
+                android:endY="80">
+                <item android:offset="0.0" android:color="#2A4D8A"/>
+                <item android:offset="1.0" android:color="#162D56"/>
+            </gradient>
+        </aapt:attr>
+    </path>
 
     <!-- TV screen (very dark) -->
     <path
@@ -26,25 +50,51 @@
 
     <!-- TV legs -->
     <path
-        android:fillColor="#1F3A6B"
+        android:fillColor="#162D56"
         android:pathData="M36,80 L44,80 L42,92 L34,92 Z"/>
     <path
-        android:fillColor="#1F3A6B"
+        android:fillColor="#162D56"
         android:pathData="M64,80 L72,80 L74,92 L66,92 Z"/>
     <!-- TV base bar -->
     <path
-        android:fillColor="#162D56"
+        android:fillColor="#0F2040"
         android:pathData="M30,90 L78,90 L78,94 L30,94 Z"/>
 
-    <!-- Golden star on screen -->
+    <!-- Golden star (with gradient glow) -->
     <path
-        android:fillColor="#FFC107"
-        android:pathData="M54,45 L56.94,52.95 L65.41,53.29 L58.76,58.55 L61.05,66.71 L54,62 L46.95,66.71 L49.24,58.55 L42.59,53.29 L51.06,52.95 Z"/>
+        android:pathData="M54,45 L56.94,52.95 L65.41,53.29 L58.76,58.55 L61.05,66.71 L54,62 L46.95,66.71 L49.24,58.55 L42.59,53.29 L51.06,52.95 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="54"
+                android:centerY="57"
+                android:gradientRadius="14">
+                <item android:offset="0.0" android:color="#FFEE58"/>
+                <item android:offset="1.0" android:color="#FF8F00"/>
+            </gradient>
+        </aapt:attr>
+    </path>
 
     <!-- Screen glint -->
     <path
         android:fillColor="#FFFFFF"
-        android:fillAlpha="0.08"
+        android:fillAlpha="0.10"
         android:pathData="M23,41 L46,41 L36,53 L23,53 Z"/>
+
+    <!-- Shadow overlay on TV bottom -->
+    <path
+        android:pathData="M23,60 L85,60 L85,73 L23,73 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="60"
+                android:endX="54"
+                android:endY="73">
+                <item android:offset="0.0" android:color="#00000000"/>
+                <item android:offset="1.0" android:color="#44000000"/>
+            </gradient>
+        </aapt:attr>
+    </path>
 
 </vector>

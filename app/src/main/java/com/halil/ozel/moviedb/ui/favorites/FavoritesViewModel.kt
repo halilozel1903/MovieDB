@@ -1,5 +1,6 @@
 package com.halil.ozel.moviedb.ui.favorites
 
+import com.halil.ozel.moviedb.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.halil.ozel.moviedb.domain.model.Movie
@@ -19,7 +20,7 @@ data class FavoritesUiState(
     val favorites: List<Movie> = emptyList(),
     val tvFavorites: List<TvSeries> = emptyList(),
     val isLoading: Boolean = true,
-    val toastMessage: String? = null
+    val toastMessage: Int? = null
 )
 
 @HiltViewModel
@@ -53,20 +54,20 @@ class FavoritesViewModel @Inject constructor(
 
     fun toggleFavorite(movie: Movie) {
         viewModelScope.launch {
+            val wasFavorite = _favorites.value.any { it.id == movie.id }
             toggleFavoriteUseCase(movie)
-            val isFavorite = _favorites.value.any { it.id == movie.id }
             _uiState.value = _uiState.value.copy(
-                toastMessage = if (isFavorite) "Removed from favorites" else "Added to favorites"
+                toastMessage = if (wasFavorite) R.string.favorite_removed else R.string.favorite_added
             )
         }
     }
 
     fun toggleTvFavorite(tvSeries: TvSeries) {
         viewModelScope.launch {
+            val wasFavorite = _tvFavorites.value.any { it.id == tvSeries.id }
             toggleTvFavoriteUseCase(tvSeries)
-            val isFavorite = _tvFavorites.value.any { it.id == tvSeries.id }
             _uiState.value = _uiState.value.copy(
-                toastMessage = if (isFavorite) "Removed from favorites" else "Added to favorites"
+                toastMessage = if (wasFavorite) R.string.favorite_removed else R.string.favorite_added
             )
         }
     }

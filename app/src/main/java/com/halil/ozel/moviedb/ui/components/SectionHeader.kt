@@ -1,5 +1,7 @@
 package com.halil.ozel.moviedb.ui.components
 
+import com.halil.ozel.moviedb.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
@@ -65,7 +67,7 @@ fun SectionHeader(
                 contentPadding = PaddingValues(horizontal = 4.dp)
             ) {
                 Text(
-                    text  = "See All",
+                    text  = stringResource(R.string.see_all),
                     color = Primary,
                     style = MaterialTheme.typography.labelLarge
                 )
